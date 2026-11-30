@@ -90,17 +90,37 @@
     to{transform:translateY(0);opacity:1;}
   }
   /* 加入紀錄按鈕固定在視窗底部，不用往下滑就能按 */
+  /* 新增視窗：標題列、中間內容（可捲動）、底部金額列 三段式，底部列固定不遮住內容 */
+  #addFormCard{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0;}
+  #addFormCard .modal-head{flex-shrink:0;}
+  .modal-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px;}
   .modal-footer{
-    position:sticky;bottom:0;
+    flex-shrink:0;
     background:var(--card);
-    margin:0 -16px -16px;
-    padding:10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+    margin:0 -16px;
+    padding:14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
     border-top:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;
+  }
+  .amount-wrap{
+    flex:1;min-width:0;display:flex;align-items:center;gap:6px;
+    border:1.5px solid var(--ink);border-radius:9px;padding:0 10px;background:#fff;
+  }
+  .amount-wrap span{font-size:12px;color:var(--ink-soft);font-weight:700;flex-shrink:0;}
+  .amount-wrap input{
+    width:100%;min-width:0;border:none;outline:none;background:transparent;
+    padding:10px 0;font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;color:var(--ink);
+  }
+  .modal-footer #addBtn{width:auto;flex:1;white-space:nowrap;padding:12px 10px;}
+  .head-date{
+    flex-shrink:0;width:136px;padding:5px 6px;border:1.5px solid var(--line);border-radius:8px;
+    background:#fff;font-family:inherit;font-size:16px;color:var(--ink);
   }
   .modal-head{
-    display:flex;justify-content:space-between;align-items:center;
-    margin-bottom:14px;
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    margin-bottom:10px;
   }
+  .modal-head .modal-title{flex:1;}
   .modal-title{font-size:16px;font-weight:900;}
   .modal-close{
     border:none;background:var(--bg);color:var(--ink-soft);
@@ -108,7 +128,7 @@
   }
 
   .form-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;}
-  .cat-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:14px;}
+  .cat-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:10px;}
   .cat-btn{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 1px;font-family:inherit;font-size:11px;font-weight:500;color:var(--ink-soft);cursor:pointer;}
   .cat-btn.active[data-cat="老點"]{background:var(--labor);border-color:var(--labor);color:#fff;}
   .cat-btn.active[data-cat="排班"]{background:var(--shift);border-color:var(--shift);color:#fff;}
@@ -116,7 +136,7 @@
   .cat-btn.active[data-cat="小費"]{background:var(--extra);border-color:var(--extra);color:#fff;}
   .cat-btn.active[data-cat="其他"]{background:var(--other);border-color:var(--other);color:#fff;}
 
-  .session-box{background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:14px;}
+  .session-box{background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:10px;}
   .session-box .sbtitle{font-size:11px;color:var(--ink-soft);margin-bottom:8px;display:flex;justify-content:space-between;}
   .session-box .sbtitle b{color:var(--ink);font-family:'JetBrains Mono',monospace;}
   .stepper-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;}
@@ -427,8 +447,10 @@
   <div class="form-card" id="addFormCard">
     <div class="modal-head">
       <span class="modal-title" id="modalTitleText">新增紀錄</span>
+      <input type="date" id="fDate" class="head-date">
       <button type="button" class="modal-close" id="closeAddModal">✕</button>
     </div>
+    <div class="modal-body">
     <div class="cat-picker" id="catPicker">
       <button type="button" class="cat-btn active" data-cat="老點">老點</button>
       <button type="button" class="cat-btn" data-cat="排班">排班</button>
@@ -472,12 +494,10 @@
         <div class="stepper"><button type="button" data-key="刀腳" data-dir="-1">－</button><span class="sval" id="val-刀腳">0</span><button type="button" data-key="刀腳" data-dir="1">＋</button></div>
       </div>
     </div>
-
-    <div class="two-col">
-      <div class="field"><label>日期</label><input type="date" id="fDate"></div>
-      <div class="field"><label>金額 (NT$)</label><input type="number" id="fAmount" min="0" step="1" placeholder="0" inputmode="numeric" pattern="[0-9]*"></div>
     </div>
+
     <div class="modal-footer">
+      <div class="amount-wrap"><span>NT$</span><input type="number" id="fAmount" min="0" step="1" placeholder="0" inputmode="numeric" pattern="[0-9]*"></div>
       <button class="btn btn-primary" id="addBtn">加入紀錄</button>
     </div>
   </div>
